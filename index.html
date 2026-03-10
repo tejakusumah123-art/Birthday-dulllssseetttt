@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Comic Sans MS', cursive;
+background: linear-gradient(120deg,#ff9a9e,#fad0c4);
+text-align:center;
+color:white;
+overflow:hidden;
+}
+
+.page{
+display:none;
+height:100vh;
+padding-top:80px;
+}
+
+.active{
+display:block;
+}
+
+h1{
+font-size:45px;
+}
+
+p{
+font-size:22px;
+width:70%;
+margin:auto;
+}
+
+button{
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4d6d;
+margin-top:30px;
+cursor:pointer;
+}
+
+img{
+width:200px;
+border-radius:20px;
+margin:10px;
+opacity:0;
+transform:scale(0.8);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:scale(1);
+}
+
+.balloon{
+position:absolute;
+bottom:-100px;
+font-size:40px;
+animation: float 6s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(-120vh);}
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+animation: fall 3s linear infinite;
+}
+
+@keyframes fall{
+from{transform:translateY(-10vh);}
+to{transform:translateY(110vh);}
+}
+
+.heart{
+position:absolute;
+font-size:35px;
+animation: float 6s linear infinite;
+}
+
+.star{
+position:absolute;
+font-size:20px;
+animation: twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0}
+50%{opacity:1}
+100%{opacity:0}
+}
+
+#typing{
+font-size:28px;
+margin-top:20px;
+height:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<h1>Hey You 🎁</h1>
+
+<p id="typing"></p>
+
+<button onclick="nextPage(2)">Open Gift</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+<h1>Wait Wait 😆</h1>
+
+<p>Kamu yakin mau buka hadiahnya?</p>
+
+<button onclick="nextPage(3)">Iya Dong!</button>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+<h1>Opening Gift 🎁</h1>
+
+<p>3... 2... 1...</p>
+
+<button onclick="surprise()">OPEN!!!</button>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page" id="page4">
+
+<h1>🎉 SURPRISE 🎉</h1>
+
+<p>Happy Birthday!!!</p>
+
+<button onclick="nextPage(5)">Next</button>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="page" id="page5">
+
+<h1>Balloon Party 🎈</h1>
+
+<p>Karena ulang tahun harus ada balon!</p>
+
+<button onclick="nextPage(6)">Next</button>
+
+</div>
+
+<!-- PAGE 6 -->
+
+<div class="page" id="page6">
+
+<h1>Memory Time 📸</h1>
+
+<p>Kenangan kecil kita...</p>
+
+<img id="foto1" src="foto1.jpg">
+<img id="foto2" src="foto2.jpg">
+<img id="foto3" src="foto3.jpg">
+
+<br>
+
+<button onclick="showPhotos()">Show Photos</button>
+
+<button onclick="nextPage(7)">Next</button>
+
+</div>
+
+<!-- PAGE 7 -->
+
+<div class="page" id="page7">
+
+<h1>A Message For You 💌</h1>
+
+<p id="typing2"></p>
+
+<button onclick="nextPage(8)">Next</button>
+
+</div>
+
+<!-- PAGE 8 -->
+
+<div class="page" id="page8">
+
+<h1>Another Wish ✨</h1>
+
+<p>
+
+Semoga semua mimpi kamu tercapai  
+dan semua langkah kamu selalu dipermudah.
+
+</p>
+
+<button onclick="nextPage(9)">Last Page</button>
+
+</div>
+
+<!-- PAGE 9 -->
+
+<div class="page" id="page9">
+
+<h1>Just For You ❤️</h1>
+
+<p>
+
+Terima kasih sudah hadir di dunia ini.  
+Dunia jadi sedikit lebih indah karenamu.
+
+</p>
+
+<p>Happy Birthday 🎂</p>
+
+</div>
+
+<script>
+
+function nextPage(page){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById("page"+page).classList.add("active");
+
+if(page==4){confetti();}
+if(page==5){createBalloons();}
+if(page==9){hearts();stars();}
+if(page==7){typeMessage2();}
+
+}
+
+function surprise(){
+nextPage(4);
+}
+
+function createBalloons(){
+
+for(let i=0;i<20;i++){
+
+let b=document.createElement("div");
+
+b.className="balloon";
+
+b.innerHTML="🎈";
+
+b.style.left=Math.random()*100+"vw";
+
+b.style.animationDuration=(Math.random()*3+4)+"s";
+
+document.body.appendChild(b);
+
+}
+
+}
+
+function confetti(){
+
+for(let i=0;i<80;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.background="hsl("+Math.random()*360+"deg,100%,70%)";
+
+c.style.animationDuration=(Math.random()*2+2)+"s";
+
+document.body.appendChild(c);
+
+}
+
+}
+
+function hearts(){
+
+for(let i=0;i<15;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(h);
+
+}
+
+}
+
+function stars(){
+
+for(let i=0;i<20;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.innerHTML="✨";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(s);
+
+}
+
+}
+
+function showPhotos(){
+
+document.getElementById("foto1").classList.add("show");
+
+setTimeout(()=>{document.getElementById("foto2").classList.add("show");},800);
+
+setTimeout(()=>{document.getElementById("foto3").classList.add("show");},1600);
+
+}
+
+let text="Aku punya sesuatu spesial buat kamu hari ini...";
+let i=0;
+
+function typeMessage(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typeMessage,70);
+
+}
+
+}
+
+typeMessage();
+
+function typeMessage2(){
+
+let text2="Semoga hari ini penuh tawa, kejutan, dan kebahagiaan.";
+
+let j=0;
+
+let target=document.getElementById("typing2");
+
+target.innerHTML="";
+
+function typing(){
+
+if(j<text2.length){
+
+target.innerHTML+=text2.charAt(j);
+
+j++;
+
+setTimeout(typing,70);
+
+}
+
+}
+
+typing();
+
+}
+
+</script>
+
+</body>
+</html>
